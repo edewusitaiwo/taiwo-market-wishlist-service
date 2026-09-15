@@ -3,7 +3,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 
 import wishlistRoutes from './route.js';
-import globalErrorHandler from '../cart-service/errorController.js';
+import globalErrorHandler from './errorController.js';
 
 const app = express();
 
@@ -24,7 +24,7 @@ app.use(globalErrorHandler);
 
 app.get('/', (req, res) => {
   res.json({
-    message: 'Cart Service is running',
+    message: 'Wishlist Service is running',
   });
 });
 
