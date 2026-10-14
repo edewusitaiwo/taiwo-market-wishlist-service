@@ -1,50 +1,18 @@
 import 'dotenv/config';
-import mongoose from 'mongoose';
 
-import Product from '../model.js';
+import User from '../model.js';
 import connectDB from './db.js';
-import products from './products.json' with { type: 'json' };
-import cloudinary from '../config/cloudinary.js';
-import path from 'path';
+import users from './users.json' with { type: 'json' };
 
 const importsData = async () => {
   try {
     await connectDB();
 
-    await Product.deleteMany();
+    await User.deleteMany();
 
-    const uploadedProducts = [];
+    await User.create(users);
 
-    for (const product of products) {
-      const mainImage = await cloudinary.uploader.upload(
-        path.join('dev-data', product.image),
-        {
-          folder: 'products',
-        },
-      );
-
-      const galleryImages = [];
-
-      for (const image of product.images) {
-        const result = await cloudinary.uploader.upload(
-          path.join('dev-data', image),
-          {
-            folder: 'products',
-          },
-        );
-
-        galleryImages.push(result.secure_url);
-      }
-
-      uploadedProducts.push({
-        ...product,
-        image: mainImage.secure_url,
-        images: galleryImages,
-      });
-    }
-    await Product.create(uploadedProducts);
-
-    console.log('Products successfully loaded into database');
+    console.log('Users successfully loaded into database');
 
     process.exit();
   } catch (error) {
@@ -58,9 +26,9 @@ const deleteData = async () => {
   try {
     await connectDB();
 
-    await Product.deleteMany();
+    await User.deleteMany();
 
-    console.log('Products successfully deleted');
+    console.log('Users successfully deleted');
 
     process.exit();
   } catch (error) {
