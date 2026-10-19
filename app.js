@@ -1,6 +1,5 @@
 import express from 'express';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
 
 import wishlistRoutes from './route.js';
 import globalErrorHandler from './errorController.js';
